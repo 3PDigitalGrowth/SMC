@@ -1,6 +1,7 @@
 import SectionLabel from '@/components/ui/SectionLabel'
 import PhoneLink from '@/components/ui/PhoneLink'
 import AnimateIn from '@/components/ui/AnimateIn'
+import HolidayNote from './HolidayNote'
 import styles from './ContactBlock.module.css'
 
 export default function ContactBlock() {
@@ -53,6 +54,7 @@ export default function ContactBlock() {
                 After-hours appointments by arrangement, including evenings if your week
                 does not allow otherwise.
               </p>
+              <HolidayNote />
             </div>
           </AnimateIn>
         </div>

@@ -59,6 +59,30 @@
   max-width: 30ch;
 }
 
+.holiday {
+  margin-top: var(--space-2);
+  padding: var(--space-2) var(--space-2) var(--space-2) 18px;
+  background: var(--ember-pale);
+  border-left: 3px solid var(--ember);
+  border-radius: var(--radius-sm);
+  max-width: 36ch;
+}
+
+.holidayLabel {
+  font-size: var(--t-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ember);
+  margin-bottom: 6px;
+}
+
+.holidayText {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink-soft);
+}
+
 .link {
   display: inline-flex;
   align-items: center;
