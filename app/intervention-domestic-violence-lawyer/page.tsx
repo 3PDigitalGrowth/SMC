@@ -43,10 +43,18 @@ const callouts = [
   },
 ]
 
+// Revocation section wording from Zahra Amin (20 Nov 2026), via Steve.
+const revocation = [
+  'A protected person: at any time',
+  'The defendant: after the date set in the order',
+  'No date in the order: 12 months from when it was made or last varied',
+  'Until the court decides, the order still applies',
+]
+
 const faq = [
   {
     q: 'What is an Intervention Order?',
-    a: "An Intervention Order is a court order that prohibits the defendant from certain behaviour: harassment, stalking, intimidation, violence, or the threat of violence. It typically also restricts contact and proximity to the protected person's home, workplace, or children.",
+    a: "An Intervention Order is a court order (police can also issue an interim one) that prohibits the defendant from certain behaviour: harassment, stalking, intimidation, violence, or the threat of violence. It typically also restricts contact and proximity to the protected person's home, workplace, or children.",
   },
   {
     q: 'How quickly can an order be put in place?',
@@ -99,7 +107,7 @@ export default function InterventionOrderPage() {
         eyebrow="What we handle"
         heading={<>Both sides of an Intervention Order application.</>}
         paragraphs={[
-          "An Intervention Order is an order made by the Court that prohibits the defendant from certain behaviour such as harassment, stalking, intimidation, violence, or the threat of violence. The order is intended to protect against future harm, typically by restricting a person's actions and their proximity to the complainant's residence, workplace, or children.",
+          'In South Australia, an intervention order is a legal order designed to protect one or more people from future abuse. The court can make an intervention order, and police can issue an interim order in certain circumstances. Depending on its terms, an order may prohibit the person it is made against (the defendant) from contacting, harassing, stalking, threatening or intimidating a protected person, using violence against them, or going near them, their home, their workplace or another specified place. An order can also protect children who are at risk of abuse or of being exposed to its effects.',
           'A magistrate can issue an Intervention Order with the defendant\'s consent, or on evidence demonstrating reasonable grounds for fear of violence or harassment. If the order is contested, an interim order is in place until trial.',
           'We act on both sides: for applicants who need urgent protection, and for defendants who believe the order has been wrongly taken out. We move quickly on either, because in this area the calendar matters as much as the legal argument.',
         ]}
@@ -107,6 +115,17 @@ export default function InterventionOrderPage() {
         asideItems={subServices}
       />
       <ServiceCallout eyebrow="If you are here because…" heading={<>Three reasons most callers need us today, not next week.</>} items={callouts} />
+      <ServiceBody
+        eyebrow="Revoking or varying an order"
+        heading={<>Can an intervention order be revoked in South Australia?</>}
+        paragraphs={[
+          'An intervention order does not expire automatically. If circumstances have changed, you may be able to apply to the court to revoke (end) the order or vary (change) its conditions. The court will consider whether the order is still needed to protect the people named in it.',
+          'A protected person can apply at any time. If a final order was made against you, you can only apply after the date set by the order. If no date is stated, the waiting period is 12 months from when the order was made or last varied. The waiting period is not an expiry date. You must continue to comply with the order while your application is pending, even if the protected person agrees it should end.',
+          'Our lawyers can review your order, explain when you can apply and what evidence the court may need, and represent you at the hearing.',
+        ]}
+        asideTitle="Who can apply, and when"
+        asideItems={revocation}
+      />
       <ServiceFAQ eyebrow="Common questions" heading={<>What people most often ask on the first call.</>} items={faq} />
       <RelatedGuides slugs={['family-law-legal-aid-australia', 'when-do-you-need-a-family-lawyer']} />
       <RelatedServices eyebrow="Adjacent help" heading={<>Often connected to:</>} items={related} />
