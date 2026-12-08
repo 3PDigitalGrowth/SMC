@@ -9,6 +9,35 @@
   border-bottom: 1px solid rgba(0, 0, 0, 0.18);
 }
 
+/* Christmas closure variant: the warm heritage tone, so returning visitors
+   notice the notice has changed. */
+.holiday {
+  background: var(--ember);
+  border-bottom-color: rgba(0, 0, 0, 0.22);
+}
+
+.holiday .link {
+  color: #fff;
+}
+
+.holiday .link:hover {
+  color: var(--ember-pale);
+}
+
+/* Long and short wording: the short one keeps the bar to two lines on phones. */
+.short {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .long {
+    display: none;
+  }
+  .short {
+    display: inline;
+  }
+}
+
 .inner {
   max-width: var(--max-width);
   margin: 0 auto;
