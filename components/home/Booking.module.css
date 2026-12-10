@@ -134,8 +134,9 @@ a.contactItem:hover .contactValue {
   box-shadow: 0 24px 60px -24px rgba(26, 24, 20, 0.25);
   transition: background var(--dur-med) var(--ease-out);
   min-height: 540px;
-  display: flex;
-  align-items: stretch;
+  /* Both faces share one grid cell, so the card grows to fit the taller of
+     the two instead of letting the form spill past its edge. */
+  display: grid;
 }
 
 .panelSuccess {
@@ -144,8 +145,8 @@ a.contactItem:hover .contactValue {
 
 .formFace,
 .successFace {
-  position: absolute;
-  inset: var(--space-5);
+  grid-area: 1 / 1;
+  min-width: 0;
   display: flex;
   flex-direction: column;
   transition:
@@ -195,6 +196,10 @@ a.contactItem:hover .contactValue {
 
 .field {
   position: relative;
+}
+
+.callTime {
+  margin-top: var(--space-2);
 }
 
 .input,

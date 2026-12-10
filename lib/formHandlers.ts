@@ -37,6 +37,7 @@ export interface BookingSubmission {
   phone: string
   email: string
   message?: string
+  callTime?: string
   source?: string
   hp?: string
 }

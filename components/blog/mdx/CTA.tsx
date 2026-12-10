@@ -5,6 +5,7 @@ import Link from 'next/link'
 import { CTA_SLOTS, INLINE_FORM_FIELDS } from '@/lib/cta-config'
 import { trackLeadCaptured, trackPhoneClick } from '@/lib/analytics'
 import HoneypotField from '@/components/ui/HoneypotField'
+import CallTimeField from '@/components/ui/CallTimeField'
 import styles from './CTA.module.css'
 
 interface CTAProps {
@@ -118,6 +119,7 @@ function InlineForm({ config }: { config: typeof CTA_SLOTS['inline-form'] }) {
             />
           </label>
         ))}
+        <CallTimeField idPrefix="article" />
         {error && <p className={styles.error}>{error}</p>}
         <button
           type="submit"

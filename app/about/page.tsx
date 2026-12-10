@@ -2,6 +2,8 @@ import PageHero from '@/components/page/PageHero'
 import Editorial from '@/components/home/Editorial'
 import TeamGrid from '@/components/page/TeamGrid'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS, ALL_MATTERS_INTRO } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { pageMetadata } from '@/lib/seo'
 import { IMAGES } from '@/lib/images'
@@ -119,6 +121,8 @@ export default function AboutPage() {
         }
         members={team}
       />
+
+      <Testimonials items={REVIEW_SETS.about} intro={ALL_MATTERS_INTRO} />
 
       <Booking />
     </>

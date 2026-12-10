@@ -5,6 +5,8 @@ import ServiceCallout from '@/components/page/ServiceCallout'
 import ServiceFAQ from '@/components/page/ServiceFAQ'
 import RelatedServices from '@/components/page/RelatedServices'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import { pageMetadata } from '@/lib/seo'
@@ -110,6 +112,15 @@ export default function AdvanceCarePlanningPage() {
       <ServiceFAQ eyebrow="Common questions" heading={<>What people most often ask on the first call.</>} items={faq} />
       <RelatedGuides slugs={['enduring-power-of-attorney-advance-care-directive-south-australia', 'estate-planning-documents-south-australia', 'wills-lawyers-south-australia']} />
       <RelatedServices eyebrow="Adjacent help" heading={<>Often done in the same visit:</>} items={related} />
+      <Testimonials
+        items={REVIEW_SETS.estates}
+        heading={
+          <>
+            What families say about our <em>estate work</em>.
+          </>
+        }
+      />
+
       <Booking />
     </>
   )

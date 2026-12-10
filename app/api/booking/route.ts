@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import type { EnquiryPayload } from '@/lib/enquiry'
+import { callTimeLabel, type EnquiryPayload } from '@/lib/enquiry'
 import {
   clientConfirmationEmail,
   adminNotificationEmail,
@@ -16,7 +16,11 @@ const FIRM_REPLY_TO = 'law@stevenmclark.com.au'
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
 
-type SubmittedPayload = EnquiryPayload & { hp?: string; elapsedMs?: number }
+type SubmittedPayload = Omit<EnquiryPayload, 'callTime'> & {
+  callTime?: unknown
+  hp?: string
+  elapsedMs?: number
+}
 
 export async function POST(request: Request) {
   let data: SubmittedPayload
@@ -44,6 +48,7 @@ export async function POST(request: Request) {
     email,
     phone,
     message: (data.message || '').trim(),
+    callTime: callTimeLabel(data.callTime),
     source: data.source,
     page: data.page,
   }

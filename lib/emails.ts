@@ -181,6 +181,7 @@ export function clientConfirmationEmail(data: EnquiryPayload): { subject: string
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.paper}; border:1px solid ${C.rule}; border-radius:10px; margin:8px 0 24px;">
       ${detailRow('Name', escapeHtml(data.name))}
       ${detailRow('Phone', escapeHtml(data.phone))}
+      ${data.callTime ? detailRow('Best time to call', escapeHtml(data.callTime)) : ''}
       ${detailRow('Email', escapeHtml(data.email))}
       ${isGeneral ? '' : detailRow('Enquiry about', escapeHtml(service))}
       ${messageBlock}
@@ -259,6 +260,7 @@ export function adminNotificationEmail(data: EnquiryPayload): { subject: string;
     <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:${C.paper}; border:1px solid ${C.rule}; border-radius:10px; margin:8px 0 24px;">
       ${detailRow('Name', escapeHtml(data.name))}
       ${detailRow('Phone', escapeHtml(data.phone), `tel:${escapeHtml(data.phone.replace(/[^+\d]/g, ''))}`)}
+      ${data.callTime ? detailRow('Best time to call', escapeHtml(data.callTime)) : ''}
       ${data.email
         ? detailRow('Email', escapeHtml(data.email), `mailto:${escapeHtml(data.email)}`)
         : detailRow('Email', 'Not supplied, call them back')}
@@ -284,7 +286,7 @@ export function adminNotificationEmail(data: EnquiryPayload): { subject: string;
       : `New ${service.toLowerCase()} enquiry from ${data.name}`,
     html: layout({
       eyebrow: 'Website enquiry',
-      preheader: `${data.name} (${data.phone}) asked about ${service}.`,
+      preheader: `${data.name} (${data.phone}) asked about ${service}.${data.callTime ? ` Best time to call: ${data.callTime.toLowerCase()}.` : ''}`,
       body,
     }),
   }
