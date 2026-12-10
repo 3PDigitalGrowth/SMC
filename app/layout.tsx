@@ -1,6 +1,6 @@
 ﻿import type { Metadata } from 'next'
 import Script from 'next/script'
-import { Fraunces, Inter } from 'next/font/google'
+import localFont from 'next/font/local'
 import AMLBanner from '@/components/nav/AMLBanner'
 import Nav from '@/components/nav/Nav'
 import Footer from '@/components/footer/Footer'
@@ -8,19 +8,28 @@ import SmoothScroll from '@/components/ui/SmoothScroll'
 import { LEGAL_SERVICE_JSON_LD } from '@/lib/seo'
 import './globals.css'
 
-const fraunces = Fraunces({
-  subsets: ['latin'],
-  weight: ['400', '500', '600'],
-  style: ['normal', 'italic'],
+// Fonts are self-hosted from app/fonts (the Latin variable files Google Fonts serves for
+// Fraunces v39 and Inter v21). next/font/google builds started failing on 9 Dec 2026: Google now
+// lists some files at extensionless fonts.gstatic.com/l/font?kit= URLs, which Next 14's
+// loader cannot parse, so any build without a font cache failed. Weight ranges match what
+// was requested from Google before (Fraunces 400-600 upright and italic, Inter 300-600).
+const fraunces = localFont({
+  src: [
+    { path: './fonts/fraunces-latin.woff2', weight: '400 600', style: 'normal' },
+    { path: './fonts/fraunces-italic-latin.woff2', weight: '400 600', style: 'italic' },
+  ],
   variable: '--font-display',
   display: 'swap',
+  fallback: ['Georgia', 'Times New Roman', 'serif'],
+  adjustFontFallback: 'Times New Roman',
 })
 
-const inter = Inter({
-  subsets: ['latin'],
-  weight: ['300', '400', '500', '600'],
+const inter = localFont({
+  src: [{ path: './fonts/inter-latin.woff2', weight: '300 600', style: 'normal' }],
   variable: '--font-body',
   display: 'swap',
+  fallback: ['Arial', 'Helvetica', 'sans-serif'],
+  adjustFontFallback: 'Arial',
 })
 
 export const metadata: Metadata = {
