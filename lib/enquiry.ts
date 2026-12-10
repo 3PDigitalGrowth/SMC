@@ -14,8 +14,28 @@ export interface EnquiryPayload {
   email: string
   phone: string
   message?: string
+  // Display label for the caller's preferred time, e.g. "Morning". Empty when
+  // they left it on "Any time".
+  callTime?: string
   source?: string
   page?: EnquiryPage
+}
+
+// Optional "best time to call" choices on the callback forms. "any" is the
+// default and means no preference, so it never reaches the emails.
+export const CALL_TIMES = [
+  { value: 'any', label: 'Any time' },
+  { value: 'morning', label: 'Morning' },
+  { value: 'afternoon', label: 'Afternoon' },
+  { value: 'after5', label: 'After 5pm' },
+] as const
+
+export type CallTime = (typeof CALL_TIMES)[number]['value']
+
+// Whitelist the submitted value: anything unknown is treated as no preference.
+export function callTimeLabel(value?: unknown): string {
+  if (typeof value !== 'string' || value === 'any') return ''
+  return CALL_TIMES.find((t) => t.value === value)?.label ?? ''
 }
 
 // Map known routes to a clean, human practice-area label.

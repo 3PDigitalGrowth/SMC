@@ -4,6 +4,8 @@ import ServiceCallout from '@/components/page/ServiceCallout'
 import ServiceFAQ from '@/components/page/ServiceFAQ'
 import RelatedServices from '@/components/page/RelatedServices'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS, ALL_MATTERS_INTRO } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import { pageMetadata } from '@/lib/seo'
@@ -111,6 +113,8 @@ export default function ConstructionLawyerPage() {
       <ServiceCallout eyebrow="If you are here because…" heading={<>Three reasons most construction files start.</>} items={callouts} />
       <ServiceFAQ eyebrow="Common questions" heading={<>What people most often ask on the first call.</>} items={faq} />
       <RelatedServices eyebrow="Adjacent help" heading={<>Often connected to:</>} items={related} />
+      <Testimonials items={REVIEW_SETS.business} intro={ALL_MATTERS_INTRO} />
+
       <Booking />
     </>
   )

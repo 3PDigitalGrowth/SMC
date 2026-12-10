@@ -2,6 +2,8 @@ import PageHero from '@/components/page/PageHero'
 import HubServices from '@/components/page/HubServices'
 import HubProof from '@/components/page/HubProof'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS, ALL_MATTERS_INTRO } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { pageMetadata } from '@/lib/seo'
 import { IMAGES } from '@/lib/images'
@@ -79,6 +81,8 @@ export default function BusinessPage() {
         ]}
         image={IMAGES.pathwayBusiness}
       />
+
+      <Testimonials items={REVIEW_SETS.business} intro={ALL_MATTERS_INTRO} />
 
       <Booking />
     </>

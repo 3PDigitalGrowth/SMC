@@ -5,6 +5,8 @@ import Link from 'next/link'
 import { trackLeadCaptured, trackPhoneClick } from '@/lib/analytics'
 import { submitBookingForm, honeypotValue } from '@/lib/formHandlers'
 import HoneypotField from '@/components/ui/HoneypotField'
+import CallTimeField from '@/components/ui/CallTimeField'
+import type { CallTime } from '@/lib/enquiry'
 import styles from './Hero.module.css'
 
 export type HeroVariant = 'default' | 'band' | 'split' | 'frost' | 'cta'
@@ -24,6 +26,7 @@ export default function Hero({ variant = 'default' }: { variant?: HeroVariant })
     email: '',
     about: '',
   })
+  const [callTime, setCallTime] = useState<CallTime>('any')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -69,6 +72,7 @@ export default function Hero({ variant = 'default' }: { variant?: HeroVariant })
         phone: form.phone.trim(),
         email: form.email.trim(),
         message: form.about.trim(),
+        callTime,
         source: variant === 'cta' ? 'homepage_hero_modal' : 'homepage_hero',
         hp,
       })
@@ -139,6 +143,8 @@ export default function Hero({ variant = 'default' }: { variant?: HeroVariant })
             rows={3}
           />
         </label>
+
+        <CallTimeField idPrefix={variant === 'cta' ? 'hero-modal' : 'hero'} value={callTime} onChange={setCallTime} />
       </div>
 
       {errors.form && <p className={styles.formError}>{errors.form}</p>}

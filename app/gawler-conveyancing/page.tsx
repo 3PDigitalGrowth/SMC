@@ -4,6 +4,8 @@ import ServiceCallout from '@/components/page/ServiceCallout'
 import ServiceFAQ from '@/components/page/ServiceFAQ'
 import RelatedServices from '@/components/page/RelatedServices'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS, ALL_MATTERS_INTRO } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import { pageMetadata } from '@/lib/seo'
@@ -136,6 +138,8 @@ export default function ConveyancingPage() {
         heading={<>Often part of the same move.</>}
         items={related}
       />
+
+      <Testimonials items={REVIEW_SETS.property} intro={ALL_MATTERS_INTRO} />
 
       <Booking />
     </>

@@ -1,5 +1,7 @@
 import SectionLabel from '@/components/ui/SectionLabel'
 import AnimateIn from '@/components/ui/AnimateIn'
+import type { ReactNode } from 'react'
+import { REVIEW_SETS } from '@/lib/reviews'
 import styles from './Testimonials.module.css'
 
 export interface Testimonial {
@@ -11,33 +13,15 @@ export interface Testimonial {
 
 interface TestimonialsProps {
   items?: Testimonial[]
+  // Replaces the default heading, e.g. to name the practice area.
+  heading?: ReactNode
+  // Replaces the default line under the heading.
+  intro?: string
 }
-
-const DEFAULT_ITEMS: Testimonial[] = [
-  {
-    quote:
-      "Steven and his team supported my dad for 20+ years. My dad chose wisely. As an expat with us as family based overseas, the closing down of his estate on his passing could have been a nightmare.",
-    author: 'Tony C.',
-    context: 'Estate · long-term client',
-    rating: 5,
-  },
-  {
-    quote:
-      'Very helpful, professional and dealt with our situation with sympathy and nothing was too much trouble.',
-    author: 'Andrea M.',
-    rating: 5,
-  },
-  {
-    quote:
-      'Steven and his team are very professional, caring and take the time to listen and explain how they set out to achieve the best outcome possible for you, the client.',
-    author: 'Russell P.',
-    rating: 5,
-  },
-]
 
 const GOOGLE_PROFILE_URL = 'https://maps.app.goo.gl/zKVSLimjnENP8s5Z9'
 
-export default function Testimonials({ items = DEFAULT_ITEMS }: TestimonialsProps) {
+export default function Testimonials({ items = REVIEW_SETS.home, heading, intro }: TestimonialsProps) {
   const hasItems = items.length > 0
 
   return (
@@ -46,7 +30,7 @@ export default function Testimonials({ items = DEFAULT_ITEMS }: TestimonialsProp
         <div className={styles.head}>
           <SectionLabel variant="leaf">What clients say</SectionLabel>
           <h2 className={styles.heading}>
-            {hasItems ? (
+            {heading ?? (hasItems ? (
               <>
                 Words from the people we&apos;ve <em>actually helped</em>.
               </>
@@ -54,11 +38,11 @@ export default function Testimonials({ items = DEFAULT_ITEMS }: TestimonialsProp
               <>
                 Reviews from people we&apos;ve <em>actually helped</em>.
               </>
-            )}
+            ))}
           </h2>
           <p className={styles.intro}>
-            Reproduced from our public Google profile. If we&apos;ve helped you before, a Google
-            review means a lot to a small firm.
+            {intro ??
+              "Reproduced from our public Google profile. If we've helped you before, a Google review means a lot to a small firm."}
           </p>
         </div>
 

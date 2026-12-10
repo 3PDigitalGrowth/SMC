@@ -5,6 +5,8 @@ import ServiceCallout from '@/components/page/ServiceCallout'
 import ServiceFAQ from '@/components/page/ServiceFAQ'
 import RelatedServices from '@/components/page/RelatedServices'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS, ALL_MATTERS_INTRO } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import { pageMetadata } from '@/lib/seo'
@@ -141,6 +143,8 @@ export default function FamilyLawyersPage() {
         heading={<>Other things we often look at on the same visit.</>}
         items={related}
       />
+
+      <Testimonials items={REVIEW_SETS.family} intro={ALL_MATTERS_INTRO} />
 
       <Booking />
     </>

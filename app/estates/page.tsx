@@ -5,6 +5,8 @@ import HubProof from '@/components/page/HubProof'
 import InlineCallback from '@/components/page/InlineCallback'
 import ServiceFAQ from '@/components/page/ServiceFAQ'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import { pageMetadata } from '@/lib/seo'
@@ -119,6 +121,15 @@ export default function EstatesPage() {
       />
 
       <RelatedGuides slugs={['wills-lawyers-south-australia', 'estate-planning-documents-south-australia', 'probate-and-letters-of-administration']} />
+
+      <Testimonials
+        items={REVIEW_SETS.estates}
+        heading={
+          <>
+            What families say about our <em>estate work</em>.
+          </>
+        }
+      />
 
       <Booking />
     </>

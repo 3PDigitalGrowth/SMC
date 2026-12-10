@@ -5,6 +5,8 @@ import ServiceCallout from '@/components/page/ServiceCallout'
 import ServiceFAQ from '@/components/page/ServiceFAQ'
 import RelatedServices from '@/components/page/RelatedServices'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import { pageMetadata } from '@/lib/seo'
@@ -133,6 +135,15 @@ export default function EstatePlanningPage() {
       <ServiceCallout eyebrow="Getting started" heading={<>How a first meeting works.</>} items={firstMeeting} />
       <RelatedGuides slugs={['estate-planning-documents-south-australia', 'estate-planning-costs-and-process-australia', 'wills-lawyers-south-australia', 'testamentary-trusts-australia-guide', 'updating-or-revoking-a-will-australia', 'enduring-power-of-attorney-advance-care-directive-south-australia', 'farm-succession-south-australia-wills-family-farm']} />
       <RelatedServices eyebrow="Adjacent help" heading={<>Other things we often look at on the same visit.</>} items={related} />
+      <Testimonials
+        items={REVIEW_SETS.estates}
+        heading={
+          <>
+            What families say about our <em>estate work</em>.
+          </>
+        }
+      />
+
       <Booking />
     </>
   )

@@ -6,6 +6,8 @@ import ArtImage from '@/components/ui/ArtImage'
 import { IMAGES } from '@/lib/images'
 import { submitBookingForm, honeypotValue } from '@/lib/formHandlers'
 import HoneypotField from '@/components/ui/HoneypotField'
+import CallTimeField from '@/components/ui/CallTimeField'
+import type { CallTime } from '@/lib/enquiry'
 import PhoneLink from '@/components/ui/PhoneLink'
 import { trackPhoneClick, trackLeadCaptured } from '@/lib/analytics'
 import styles from './Booking.module.css'
@@ -17,6 +19,7 @@ export default function Booking() {
     email: '',
     about: '',
   })
+  const [callTime, setCallTime] = useState<CallTime>('any')
   const [errors, setErrors] = useState<Record<string, string>>({})
   const [loading, setLoading] = useState(false)
   const [success, setSuccess] = useState(false)
@@ -49,6 +52,7 @@ export default function Booking() {
         phone: form.phone.trim(),
         email: form.email.trim(),
         message: form.about.trim(),
+        callTime,
         source: 'homepage_booking',
         hp,
       })
@@ -174,6 +178,10 @@ export default function Booking() {
                   <label htmlFor="b-about" className={styles.label}>
                     A line on what it&apos;s about (optional)
                   </label>
+                </div>
+
+                <div className={styles.callTime}>
+                  <CallTimeField idPrefix="b" value={callTime} onChange={setCallTime} />
                 </div>
               </div>
 

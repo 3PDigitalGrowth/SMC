@@ -6,6 +6,8 @@ import ServiceFAQ from '@/components/page/ServiceFAQ'
 import RelatedServices from '@/components/page/RelatedServices'
 import WillFees from '@/components/page/WillFees'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import { pageMetadata } from '@/lib/seo'
@@ -141,6 +143,15 @@ export default function EstateLawyerPage() {
         eyebrow="Adjacent help"
         heading={<>Other things we often look at on the same visit.</>}
         items={related}
+      />
+
+      <Testimonials
+        items={REVIEW_SETS.estates}
+        heading={
+          <>
+            What families say about our <em>estate work</em>.
+          </>
+        }
       />
 
       <Booking />

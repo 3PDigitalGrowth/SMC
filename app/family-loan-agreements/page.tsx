@@ -5,6 +5,8 @@ import ServiceFAQ from '@/components/page/ServiceFAQ'
 import RelatedServices from '@/components/page/RelatedServices'
 import RelatedGuides from '@/components/page/RelatedGuides'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS, ALL_MATTERS_INTRO } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import FAQSchema from '@/components/seo/FAQSchema'
 import { pageMetadata } from '@/lib/seo'
@@ -140,6 +142,8 @@ export default function FamilyLoansPage() {
       />
 
       <RelatedGuides slugs={['binding-financial-agreements-australia', 'updating-or-revoking-a-will-australia']} />
+
+      <Testimonials items={REVIEW_SETS.property} intro={ALL_MATTERS_INTRO} />
 
       <Booking />
     </>

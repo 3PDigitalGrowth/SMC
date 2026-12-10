@@ -3,6 +3,8 @@ import RelatedGuides from '@/components/page/RelatedGuides'
 import HubServices from '@/components/page/HubServices'
 import HubProof from '@/components/page/HubProof'
 import Booking from '@/components/home/Booking'
+import Testimonials from '@/components/home/Testimonials'
+import { REVIEW_SETS, ALL_MATTERS_INTRO } from '@/lib/reviews'
 import BreadcrumbSchema from '@/components/seo/BreadcrumbSchema'
 import { pageMetadata } from '@/lib/seo'
 import { IMAGES } from '@/lib/images'
@@ -83,6 +85,8 @@ export default function FamilyPage() {
       />
 
       <RelatedGuides slugs={['when-do-you-need-a-family-lawyer', 'family-law-legal-aid-australia', 'pets-after-separation-australian-family-law']} />
+
+      <Testimonials items={REVIEW_SETS.family} intro={ALL_MATTERS_INTRO} />
 
       <Booking />
     </>
